@@ -1,12 +1,35 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const data = {
-  research: ["Research", "Questions, methods and current work."],
-  projects: ["Projects", "Code, data and reproducible research."],
-  articles: ["Articles", "Writing on energy, markets and climate finance."],
-  resources: ["Resources", "Selected tools, references and research material."],
-  about: ["About", "Economics, mathematics and quantitative energy research."]
-};
-const [title, subtitle] = data["projects"];
 ---
-<BaseLayout title={title + " | Soha Sami"}><section class="inner-hero shell" data-reveal><p class="eyebrow">{title}</p><h1>{subtitle}</h1></section><section class="section shell"><div class="research-grid"><article class="research-card featured" data-reveal><div class="card-top"><span>01</span><span>SELECTED</span></div><div><p class="card-kicker">{title}</p><h3>{subtitle}</h3><p>More detailed material will be added here as the research portfolio develops.</p></div><a href="/website/">Back to home ↗</a></article></div></section></BaseLayout>
+<BaseLayout title="Projects | Soha Sami" description="Selected research and analytical projects in electricity markets, quantitative finance and project finance." active="projects">
+  <section class="inner-hero shell">
+    <p class="eyebrow">PROJECTS</p>
+    <h1>Research and analysis, built through practical work.</h1>
+    <p class="page-lede">A selection of computational and applied projects. Each entry distinguishes completed work from work that is still developing.</p>
+  </section>
+  <section class="project-section shell">
+    <article class="project-feature">
+      <div class="project-meta"><span>01 / RESEARCH PROJECT</span><span>PYTHON · ELECTRICITY MARKETS · RISK</span></div>
+      <h2>European Electricity Prices: Evidence on Price Behaviour and Short-Term Risk</h2>
+      <p class="project-intro">An empirical and reproducible analysis of day-ahead electricity prices across six European bidding zones. The work studies price behaviour, negative prices, spikes, intraday patterns, cross-market relationships and short-term risk measures.</p>
+      <div class="project-columns">
+        <div><h3>Approach</h3><p>Data validation and standardisation, descriptive statistics, distribution analysis, rolling volatility, market correlations, seasonal AR(1) modelling, bootstrap simulation and historical VaR/ES for a defined 1 MWh long price exposure.</p></div>
+        <div><h3>Scope and limitations</h3><p>The current sample covers May to September 2026 at 15-minute frequency. It is a short descriptive sample, not a causal study of climate transition. Simulated paths are not forecasts.</p></div>
+      </div>
+      <a class="button button-dark" href="https://github.com/soha03/climate-electricity-risk" target="_blank" rel="noreferrer">Explore code and documentation ↗</a>
+    </article>
+    <article class="project-secondary">
+      <div class="project-meta"><span>02 / APPLIED FINANCE</span><span>PROJECT FINANCE · RENEWABLE ENERGY</span></div>
+      <h2>Renewable energy project finance model</h2>
+      <p>Academic case work involving the financial structure of a renewable-energy SPV, including project cash flows, debt service, maintenance costs, grants and return metrics. The model compares a baseline case with an enhanced financing scenario.</p>
+      <p class="project-note">This is presented as academic case work, not as a financed or operating project.</p>
+    </article>
+  </section>
+  <style>
+    .page-lede{max-width:760px;color:var(--muted);font-size:1.08rem;line-height:1.85;margin-top:28px}
+    .project-section{padding-top:35px;padding-bottom:110px}.project-feature{padding:38px;background:var(--green-950);color:var(--white)}.project-meta{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:500 .64rem DM Mono,monospace;letter-spacing:.08em;color:var(--lime)}.project-feature h2{font-size:clamp(2.2rem,4vw,4.1rem);line-height:1.05;max-width:900px;margin:55px 0 22px}.project-intro{max-width:850px;color:rgba(255,255,255,.78);font-size:1.08rem;line-height:1.8}
+    .project-columns{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin:45px 0}.project-columns h3{font-size:1.15rem;color:var(--lime)}.project-columns p{color:rgba(255,255,255,.72);line-height:1.75;font-size:.92rem}.project-feature .button{background:var(--paper);color:var(--green-950)}
+    .project-secondary{margin-top:22px;padding:35px;border:1px solid var(--line)}.project-secondary .project-meta{color:var(--green-600)}.project-secondary h2{font-size:2rem;margin:38px 0 14px}.project-secondary p{max-width:850px;color:var(--muted);line-height:1.8}.project-note{font-size:.82rem}
+    @media(max-width:650px){.project-feature,.project-secondary{padding:24px}.project-columns{grid-template-columns:1fr;gap:15px}.project-meta{font-size:.58rem}}
+  </style>
+</BaseLayout>
