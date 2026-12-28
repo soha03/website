@@ -1,12 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-const data = {
-  research: ["Research", "Questions, methods and current work."],
-  projects: ["Projects", "Code, data and reproducible research."],
-  articles: ["Articles", "Writing on energy, markets and climate finance."],
-  resources: ["Resources", "Selected tools, references and research material."],
-  about: ["About", "Economics, mathematics and quantitative energy research."]
-};
-const [title, subtitle] = data["articles"];
 ---
-<BaseLayout title={title + " | Soha Sami"}><section class="inner-hero shell" data-reveal><p class="eyebrow">{title}</p><h1>{subtitle}</h1></section><section class="section shell"><div class="research-grid"><article class="research-card featured" data-reveal><div class="card-top"><span>01</span><span>SELECTED</span></div><div><p class="card-kicker">{title}</p><h3>{subtitle}</h3><p>More detailed material will be added here as the research portfolio develops.</p></div><a href="/website/">Back to home ↗</a></article></div></section></BaseLayout>
+<BaseLayout title="Writing | Soha Sami" description="Writing and notes on energy, economics, finance and markets." active="articles">
+  <section class="inner-hero shell">
+    <p class="eyebrow">WRITING</p>
+    <h1>Notes on energy, economics and finance.</h1>
+    <p class="page-lede">I use writing to work through ideas, explain concepts and follow questions that sit between economics, energy markets and finance.</p>
+  </section>
+  <section class="writing-section shell">
+    <article class="writing-card">
+      <div><p class="eyebrow">SUBSTACK · FOOTNOTE ENERGY</p><h2>Footnote Energy</h2><p>Essays, notes and observations on energy markets, economics, finance and the energy transition.</p></div>
+      <a class="button button-dark" href="https://substack.com/@footnoteenergy" target="_blank" rel="noreferrer">Read on Substack ↗</a>
+    </article>
+    <p class="writing-note">New pieces will be added here as they are published. I have not listed unpublished drafts as articles.</p>
+  </section>
+  <style>
+    .page-lede{max-width:760px;color:var(--muted);font-size:1.08rem;line-height:1.85;margin-top:28px}.writing-section{padding-top:35px;padding-bottom:120px}.writing-card{padding:45px;background:var(--paper-2);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.writing-card h2{font-size:clamp(2.5rem,5vw,4.5rem);margin:0 0 15px}.writing-card p:not(.eyebrow){max-width:550px;color:var(--muted);line-height:1.8}.writing-note{color:var(--muted);font-size:.85rem;margin-top:22px}@media(max-width:650px){.writing-card{padding:26px;display:block}.writing-card .button{margin-top:15px}}
+  </style>
+</BaseLayout>
